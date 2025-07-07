@@ -1,0 +1,7 @@
+--database=sqlite3
+--javascript=bun
+--css=tailwind
+--skip-jbuilder
+--skip-test
+--devcontainer
+--skip-hotwire

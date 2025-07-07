@@ -1,0 +1,48 @@
+x-bun: &bun
+  build:
+    context: .
+    dockerfile: ./Bun.dockerfile
+    args:
+      BUN_VERSION: '1.2.18'
+  tty: true
+  stdin_open: true
+  restart: always
+  volumes:
+    - .:/app
+    - node_modules_cache:/app/node_modules
+
+x-rails: &rails
+  build:
+    context: .
+    dockerfile: ./Dockerfile.dev
+    args:
+      RUBY_VERSION: '3.4.1'
+  tty: true
+  stdin_open: true
+  volumes:
+    - .:/app
+    - node_modules_cache:/app/node_modules
+
+services:
+  rails:
+    <<: *rails
+    command: >
+      sh -c "
+        rm -f tmp/pids/server.pid
+        bin/rails server -b 0.0.0.0 -p 3000
+      "
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+  
+  bun:
+    <<: *bun
+    command: >
+      sh -c "
+        bun bun.config.js
+      "
+  
+volumes:
+  node_modules_cache:
+  
