@@ -1,8 +1,6 @@
-import React from "react";
+import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import { GoogleLogin } from '@react-oauth/google';
 import PostsPage from "../pages/PostsPage";
 
 const App = () => {
@@ -21,11 +19,11 @@ const App = () => {
                 <p>Posts</p>
               </Link>
               <GoogleLogin
-                onSuccess={credentialResponse => {
+                onSuccess={(credentialResponse) => {
                   console.log(credentialResponse);
                 }}
                 onError={() => {
-                  console.log('Login Failed');
+                  console.log("Login Failed");
                 }}
               />
             </header>

@@ -1,9 +1,22 @@
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 import React from "react";
-import Posts from "../components/Posts";
 import PostDrawer from "../components/PostDrawer";
+import Posts from "../components/Posts";
+import { PostType } from "../components/types";
+
+const getPosts = async () => {
+  const { data } = await axios.get("http://localhost:3000/api/v1/posts");
+  return data;
+};
 
 const PostsPage = () => {
   const [openDrawer, setOpenDrawer] = React.useState(false);
+
+  const { data, isLoading, error, refetch } = useQuery<PostType[]>({
+    queryKey: ["posts"],
+    queryFn: getPosts,
+  });
 
   return (
     <div>
@@ -16,7 +29,12 @@ const PostsPage = () => {
         New Post
       </button>
       <PostDrawer open={openDrawer} setOpen={setOpenDrawer} />
-      <Posts />
+      <Posts
+        isLoading={isLoading}
+        error={error}
+        posts={data}
+        refetch={refetch}
+      />
     </div>
   );
 };

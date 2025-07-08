@@ -1,20 +1,18 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
-import { XMarkIcon } from '@heroicons/react/24/outline'
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 type PostDrawerProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
-}
+};
 
 export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
   return (
     <div>
       <Dialog open={open} onClose={setOpen} className="relative z-10">
         <div className="fixed inset-0" />
-
         <div className="fixed inset-0 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
             <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10 sm:pl-16">
@@ -28,9 +26,12 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                     <div className="bg-gray-50 px-4 py-6 sm:px-6">
                       <div className="flex items-start justify-between space-x-3">
                         <div className="space-y-1">
-                          <DialogTitle className="text-base font-semibold text-gray-900">New Post</DialogTitle>
+                          <DialogTitle className="text-base font-semibold text-gray-900">
+                            New Post
+                          </DialogTitle>
                           <p className="text-sm text-gray-500">
-                            Get started by filling in the information below to create your new post.
+                            Get started by filling in the information below to
+                            create your new post.
                           </p>
                         </div>
                         <div className="flex h-7 items-center">
@@ -52,7 +53,10 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                       {/* Project name */}
                       <div className="space-y-2 px-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:px-6 sm:py-5">
                         <div>
-                          <label htmlFor="post-title" className="block text-sm/6 font-medium text-gray-900 sm:mt-1.5">
+                          <label
+                            htmlFor="post-title"
+                            className="block text-sm/6 font-medium text-gray-900 sm:mt-1.5"
+                          >
                             Title
                           </label>
                         </div>
@@ -82,16 +86,18 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                             name="project-description"
                             rows={3}
                             className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 sm:text-sm/6"
-                            defaultValue={''}
+                            defaultValue={""}
                           />
                         </div>
                       </div>
 
-
                       {/* Privacy */}
                       <fieldset className="space-y-2 px-4 sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:space-y-0 sm:px-6 sm:py-5">
                         <legend className="sr-only">Published</legend>
-                        <div aria-hidden="true" className="text-sm/6 font-medium text-gray-900">
+                        <div
+                          aria-hidden="true"
+                          className="text-sm/6 font-medium text-gray-900"
+                        >
                           Published
                         </div>
                         <div className="space-y-5 sm:col-span-2">
@@ -109,10 +115,16 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                                 />
                               </div>
                               <div className="pl-7 text-sm/6">
-                                <label htmlFor="privacy-public" className="font-medium text-gray-900">
+                                <label
+                                  htmlFor="privacy-public"
+                                  className="font-medium text-gray-900"
+                                >
                                   Published
                                 </label>
-                                <p id="privacy-public-description" className="text-gray-500">
+                                <p
+                                  id="privacy-public-description"
+                                  className="text-gray-500"
+                                >
                                   Everyone with the link will see this project.
                                 </p>
                               </div>
@@ -129,11 +141,18 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                                 />
                               </div>
                               <div className="pl-7 text-sm/6">
-                                <label htmlFor="privacy-private-to-project" className="font-medium text-gray-900">
+                                <label
+                                  htmlFor="privacy-private-to-project"
+                                  className="font-medium text-gray-900"
+                                >
                                   Unpublished
                                 </label>
-                                <p id="privacy-private-to-project-description" className="text-gray-500">
-                                  Only members of this project would be able to access.
+                                <p
+                                  id="privacy-private-to-project-description"
+                                  className="text-gray-500"
+                                >
+                                  Only members of this project would be able to
+                                  access.
                                 </p>
                               </div>
                             </div>
@@ -168,5 +187,5 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
         </div>
       </Dialog>
     </div>
-  )
+  );
 }
