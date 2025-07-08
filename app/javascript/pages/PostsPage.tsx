@@ -1,21 +1,30 @@
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import React from "react";
+import Post from "../components/Post";
 import PostDrawer from "../components/PostDrawer";
-import Posts from "../components/Posts";
-import { PostType } from "../components/types";
-
-const getPosts = async () => {
-  const { data } = await axios.get("http://localhost:3000/api/v1/posts");
-  return data;
-};
+import api from "../lib/api";
 
 const PostsPage = () => {
   const [openDrawer, setOpenDrawer] = React.useState(false);
 
-  const { data, isLoading, error, refetch } = useQuery<PostType[]>({
+  const getPosts = async ({ pageParam }: { pageParam: number }) => {
+    const { data } = await api.get(`/posts?page=${pageParam}`);
+    return data;
+  };
+
+  const {
+    data,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    status,
+  } = useInfiniteQuery({
     queryKey: ["posts"],
     queryFn: getPosts,
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, pages) => lastPage.meta.next,
   });
 
   return (
@@ -29,12 +38,25 @@ const PostsPage = () => {
         New Post
       </button>
       <PostDrawer open={openDrawer} setOpen={setOpenDrawer} />
-      <Posts
-        isLoading={isLoading}
-        error={error}
-        posts={data}
-        refetch={refetch}
-      />
+
+      {data &&
+        data?.pages
+          .flatMap((page) => page.posts)
+          .map((post) => <Post key={post.id} post={post} />)}
+
+      <div>
+        <button
+          onClick={() => fetchNextPage()}
+          disabled={!hasNextPage || isFetching}
+        >
+          {isFetchingNextPage
+            ? "Loading more..."
+            : hasNextPage
+              ? "Load More"
+              : "Nothing more to load"}
+        </button>
+      </div>
+      <div>{isFetching && !isFetchingNextPage ? "Fetching..." : null}</div>
     </div>
   );
 };

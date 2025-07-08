@@ -2,8 +2,9 @@ class Api::V1::PostsController < ApplicationController
   def index
     @posts = Post.order(created_at: :desc)
 
-    # render json: { message: "Error Message" }, status: :unprocessable_entity
-    render json: @posts
+    @pagy, @records = pagy(@posts)
+
+    render json: { posts: @records, meta: @pagy }
   end
 
   def show
