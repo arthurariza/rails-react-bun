@@ -36,13 +36,21 @@ services:
     env_file:
       - .env
   
-  bun:
+  js:
     <<: *bun
     command: >
       sh -c "
-        bun bun.config.js
+      bun install
+        bun run build --watch
       "
   
+  css:
+    <<: *bun
+    command: >
+      sh -c "
+      bun build:css --watch
+      "
+
 volumes:
   node_modules_cache:
   
