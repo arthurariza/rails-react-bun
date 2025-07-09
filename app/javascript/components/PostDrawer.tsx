@@ -2,16 +2,69 @@
 
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import api from "../lib/api";
+import { PostType } from "./types";
 
-type PostDrawerProps = {
-  open: boolean;
-  setOpen: (open: boolean) => void;
+const createPost = async ({ post }: { post: Partial<PostType> }) => {
+  const { data } = await api.post("/posts", post);
+  return data;
 };
 
-export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
+export default function PostDrawer() {
+  const queryClient = useQueryClient();
+  const [openDrawer, setOpenDrawer] = useState(false);
+  const [post, setPost] = useState({
+    title: "",
+    body: "",
+    published: true,
+  });
+
+  const mutation = useMutation({
+    mutationFn: createPost,
+    onSuccess: () => {
+      setOpenDrawer(false);
+      setPost({
+        title: "",
+        body: "",
+        published: true,
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["posts"],
+      });
+    },
+  });
+
+  const handleChange = (
+    e:
+      | React.ChangeEvent<HTMLInputElement>
+      | React.ChangeEvent<HTMLTextAreaElement>,
+  ) => {
+    setPost({ ...post, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.preventDefault();
+    mutation.mutate({ post });
+  };
+
   return (
     <div>
-      <Dialog open={open} onClose={setOpen} className="relative z-10">
+      <button
+        type="button"
+        onClick={() => setOpenDrawer(true)}
+        className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+      >
+        New Post
+      </button>
+
+      <Dialog
+        open={openDrawer}
+        onClose={setOpenDrawer}
+        className="relative z-10"
+      >
         <div className="fixed inset-0" />
         <div className="fixed inset-0 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
@@ -37,7 +90,7 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                         <div className="flex h-7 items-center">
                           <button
                             type="button"
-                            onClick={() => setOpen(false)}
+                            onClick={() => setOpenDrawer(false)}
                             className="relative text-gray-400 hover:text-gray-500"
                           >
                             <span className="absolute -inset-2.5" />
@@ -63,8 +116,10 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                         <div className="sm:col-span-2">
                           <input
                             id="post-title"
-                            name="project-name"
+                            name="title"
                             type="text"
+                            value={post.title}
+                            onChange={(e) => handleChange(e)}
                             className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 sm:text-sm/6"
                           />
                         </div>
@@ -83,10 +138,11 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                         <div className="sm:col-span-2">
                           <textarea
                             id="post-body"
-                            name="project-description"
+                            name="body"
                             rows={3}
                             className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 sm:text-sm/6"
-                            defaultValue={""}
+                            value={post.body}
+                            onChange={(e) => handleChange(e)}
                           />
                         </div>
                       </div>
@@ -105,8 +161,9 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                             <div className="relative flex items-start">
                               <div className="absolute flex h-6 items-center">
                                 <input
-                                  defaultValue="public"
-                                  defaultChecked
+                                  value="public"
+                                  checked={post.published}
+                                  onChange={(e) => handleChange(e)}
                                   id="privacy-public"
                                   name="privacy"
                                   type="radio"
@@ -132,7 +189,9 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                             <div className="relative flex items-start">
                               <div className="absolute flex h-6 items-center">
                                 <input
-                                  defaultValue="private-to-project"
+                                  value="private-to-project"
+                                  checked={!post.published}
+                                  onChange={(e) => handleChange(e)}
                                   id="privacy-private-to-project"
                                   name="privacy"
                                   type="radio"
@@ -167,13 +226,14 @@ export default function PostDrawer({ open, setOpen }: PostDrawerProps) {
                     <div className="flex justify-end space-x-3">
                       <button
                         type="button"
-                        onClick={() => setOpen(false)}
+                        onClick={() => setOpenDrawer(false)}
                         className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-gray-300 ring-inset hover:bg-gray-50"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
+                        onClick={(e) => handleSubmit(e)}
                         className="inline-flex justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 hover:cursor-pointer"
                       >
                         Create

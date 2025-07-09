@@ -22,4 +22,10 @@ class Api::V1::PostsController < ApplicationController
       render json: @post.errors, status: :unprocessable_entity
     end
   end
+
+  private
+
+  def post_params
+    params.permit(:title, :body, :privacy)
+  end
 end
