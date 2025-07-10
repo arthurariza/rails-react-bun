@@ -1,7 +1,10 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { Suspense, lazy } from "react";
 import Post from "../components/Post";
-import PostDrawer from "../components/PostDrawer";
+import Spinner from "../components/Spinner";
 import api from "../lib/api";
+
+const PostDrawer = lazy(() => import("../components/PostDrawer"));
 
 const PostsPage = () => {
   const getPosts = async ({ pageParam }: { pageParam: number }) => {
@@ -27,7 +30,10 @@ const PostsPage = () => {
   return (
     <div>
       <h1>Posts</h1>
-      <PostDrawer />
+
+      <Suspense fallback={<Spinner />}>
+        <PostDrawer />
+      </Suspense>
 
       {data &&
         data?.pages
@@ -39,14 +45,16 @@ const PostsPage = () => {
           onClick={() => fetchNextPage()}
           disabled={!hasNextPage || isFetching}
         >
-          {isFetchingNextPage
-            ? "Loading more..."
-            : hasNextPage
-              ? "Load More"
-              : "Nothing more to load"}
+          {isFetchingNextPage ? (
+            <Spinner />
+          ) : hasNextPage ? (
+            "Load More"
+          ) : (
+            "Nothing more to load"
+          )}
         </button>
       </div>
-      <div>{isFetching && !isFetchingNextPage ? "Fetching..." : null}</div>
+      <div>{isFetching && !isFetchingNextPage ? <Spinner /> : null}</div>
     </div>
   );
 };
