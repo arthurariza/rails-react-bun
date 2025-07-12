@@ -1,8 +1,9 @@
-import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import CallbackPage from "../pages/CallbackPage";
 import PostsPage from "../pages/PostsPage";
+import RefPage from "../pages/RefPage";
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -22,20 +23,16 @@ const App = () => {
               <Link to="/callback">
                 <p>Use Callback Hook</p>
               </Link>
-              <GoogleLogin
-                onSuccess={(credentialResponse) => {
-                  console.log(credentialResponse);
-                }}
-                onError={() => {
-                  console.log("Login Failed");
-                }}
-              />
+              <Link to="/ref">
+                <p>Use Ref Hook</p>
+              </Link>
             </header>
             <div className="container">
               <Routes>
                 <Route path="/" element={<h1>Home</h1>} />
                 <Route path="/posts" element={<PostsPage />} />
                 <Route path="/callback" element={<CallbackPage />} />
+                <Route path="/ref" element={<RefPage />} />
               </Routes>
             </div>
           </div>
