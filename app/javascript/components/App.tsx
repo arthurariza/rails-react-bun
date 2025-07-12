@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import CallbackPage from "../pages/CallbackPage";
 import PostsPage from "../pages/PostsPage";
+import ReducerPage from "../pages/ReducerPage";
 import RefPage from "../pages/RefPage";
 
 const App = () => {
@@ -26,6 +27,9 @@ const App = () => {
               <Link to="/ref">
                 <p>Use Ref Hook</p>
               </Link>
+              <Link to="/reducer">
+                <p>Use Reducer Hook</p>
+              </Link>
             </header>
             <div className="container">
               <Routes>
@@ -33,6 +37,7 @@ const App = () => {
                 <Route path="/posts" element={<PostsPage />} />
                 <Route path="/callback" element={<CallbackPage />} />
                 <Route path="/ref" element={<RefPage />} />
+                <Route path="/reducer" element={<ReducerPage />} />
               </Routes>
             </div>
           </div>
