@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react";
+import { useMemo, useReducer, useState } from "react";
 
 type Todo = {
   id: number;
@@ -48,6 +48,10 @@ const ReducerPage = () => {
     done: false,
   });
   const [state, dispatch] = useReducer(todoReducer, initialState);
+  const [todoFilter, setTodoFilter] = useState<"all" | "done" | "active">(
+    "all",
+  );
+  const [count, setCount] = useState(0);
 
   const addTodo = (todo: Todo) => dispatch({ type: "add", todo: todo });
   const toggle = (id: number) => dispatch({ type: "toggle", id: id });
@@ -58,6 +62,38 @@ const ReducerPage = () => {
     addTodo(todo);
 
     setTodo({ ...todo, task: "", done: false, id: Date.now() });
+  };
+
+  const filtetedTodosMemo = useMemo(() => {
+    let startTime = performance.now();
+    while (performance.now() - startTime < 500) {
+      // Do nothing for 500 ms to emulate extremely slow code
+    }
+    return state.todos.filter((todo) => {
+      if (todoFilter === "all") {
+        return true;
+      } else if (todoFilter === "active") {
+        return !todo.done;
+      } else if (todoFilter === "done") {
+        return todo.done;
+      }
+    });
+  }, [state.todos, todoFilter]);
+
+  const filtetedTodos = () => {
+    let startTime = performance.now();
+    while (performance.now() - startTime < 500) {
+      // Do nothing for 500 ms to emulate extremely slow code
+    }
+    return state.todos.filter((todo) => {
+      if (todoFilter === "all") {
+        return true;
+      } else if (todoFilter === "active") {
+        return !todo.done;
+      } else if (todoFilter === "done") {
+        return todo.done;
+      }
+    });
   };
 
   return (
@@ -77,7 +113,7 @@ const ReducerPage = () => {
         <input
           className="rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
           type="checkbox"
-          value={todo.done ? 1 : 0}
+          checked={todo.done}
           onChange={(e) => setTodo({ ...todo, done: e.target.checked })}
         />
       </div>
@@ -97,9 +133,28 @@ const ReducerPage = () => {
       </button>
 
       <h2>Todos:</h2>
-
+      <div className="flex gap-2 mt-2">
+        <button
+          onClick={() => setTodoFilter("all")}
+          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          All
+        </button>
+        <button
+          onClick={() => setTodoFilter("done")}
+          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Completed
+        </button>
+        <button
+          onClick={() => setTodoFilter("active")}
+          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Not Completed
+        </button>
+      </div>
       <ul>
-        {state.todos.map(({ id, task, done }) => {
+        {filtetedTodosMemo.map(({ id, task, done }) => {
           return (
             <>
               <li key={id}>{`Task ${task} | Done: ${done}`}</li>
@@ -119,6 +174,14 @@ const ReducerPage = () => {
           );
         })}
       </ul>
+
+      <h4>{`Count:${count}`}</h4>
+      <button
+        onClick={() => setCount((prev) => prev + 1)}
+        className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+      >
+        Increment
+      </button>
     </>
   );
 };
