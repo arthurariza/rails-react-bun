@@ -13,7 +13,8 @@ type TodoState = {
 type Actions =
   | { type: "add"; todo: Todo }
   | { type: "toggle"; id: Todo["id"] }
-  | { type: "delete"; id: Todo["id"] };
+  | { type: "delete"; id: Todo["id"] }
+  | { type: "restore" };
 
 const initialState: TodoState = { todos: [] };
 
@@ -33,6 +34,8 @@ const todoReducer = (state: TodoState, action: Actions): TodoState => {
         ...state,
         todos: state.todos.filter((t) => t.id !== action.id),
       };
+    case "restore":
+      return initialState;
     default:
       throw new Error("Unknown action");
   }
@@ -49,6 +52,7 @@ const ReducerPage = () => {
   const addTodo = (todo: Todo) => dispatch({ type: "add", todo: todo });
   const toggle = (id: number) => dispatch({ type: "toggle", id: id });
   const deleteTodo = (id: number) => dispatch({ type: "delete", id: id });
+  const restoreState = () => dispatch({ type: "restore" });
 
   const handleAddTodo = (todo: Todo) => {
     addTodo(todo);
@@ -83,6 +87,13 @@ const ReducerPage = () => {
         className="block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
       >
         Add Todo
+      </button>
+      <button
+        type="button"
+        onClick={() => restoreState()}
+        className="block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+      >
+        Reset State
       </button>
 
       <h2>Todos:</h2>
