@@ -1,4 +1,10 @@
-import { createContext, ReactNode, useContext, useReducer } from "react";
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useMemo,
+  useReducer,
+} from "react";
 
 type Todo = {
   id: number;
@@ -48,14 +54,21 @@ type TodoContext = {
 
 const TodoContext = createContext<TodoContext | null>(null);
 
-type TodoContextProps = {
+type TodoProviderProps = {
   children: ReactNode;
 };
 
-export const TodoProvider = ({ children }: TodoContextProps) => {
+export const TodoProvider = ({ children }: TodoProviderProps) => {
   const [state, dispatch] = useReducer(todoReducer, initialState);
+  const contextValue = useMemo(
+    () => ({
+      state,
+      dispatch,
+    }),
+    [state, dispatch],
+  );
 
-  return <TodoContext value={{ state, dispatch }}>{children}</TodoContext>;
+  return <TodoContext value={contextValue}>{children}</TodoContext>;
 };
 
 export const useTodoContext = () => {
