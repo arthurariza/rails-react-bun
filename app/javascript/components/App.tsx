@@ -6,6 +6,7 @@ import { TodoProvider } from "../hooks/useTodoContext";
 import CallbackPage from "../pages/CallbackPage";
 import ContextPage from "../pages/ContextPage";
 import ContextPages from "../pages/ContextPages";
+import { ModalPage } from "../pages/ModalPage";
 import PostsPage from "../pages/PostsPage";
 import ReducerPage from "../pages/ReducerPage";
 import RefPage from "../pages/RefPage";
@@ -44,6 +45,9 @@ const App = () => {
                   <Link to="/context2">
                     <p>Use Context Hook 2</p>
                   </Link>
+                  <Link to="/modal">
+                    <p>Modal Page</p>
+                  </Link>
                 </header>
                 <div className="container">
                   <Routes>
@@ -54,6 +58,7 @@ const App = () => {
                     <Route path="/reducer" element={<ReducerPage />} />
                     <Route path="/context" element={<ContextPage />} />
                     <Route path="/context2" element={<ContextPages />} />
+                    <Route path="/modal" element={<ModalPage />} />
                   </Routes>
                 </div>
               </div>
