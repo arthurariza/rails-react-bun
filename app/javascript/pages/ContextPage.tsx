@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { twMerge } from "tailwind-merge";
+import { useThemeContext } from "../hooks/useThemeContext";
 import { useTodoContext } from "../hooks/useTodoContext";
 
 type Todo = {
@@ -9,7 +11,7 @@ type Todo = {
 
 const ContextPage = () => {
   const { state, dispatch } = useTodoContext();
-
+  const { theme } = useThemeContext();
   const [todo, setTodo] = useState<Todo>({
     id: Date.now(),
     task: "",
@@ -66,14 +68,24 @@ const ContextPage = () => {
       <button
         type="button"
         onClick={() => handleAddTodo(todo)}
-        className="block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className={twMerge(
+          theme === "light" &&
+            `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+          theme === "dark" &&
+            `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+        )}
       >
         Add Todo
       </button>
       <button
         type="button"
         onClick={() => restoreState()}
-        className="block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className={twMerge(
+          theme === "light" &&
+            `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+          theme === "dark" &&
+            `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+        )}
       >
         Reset State
       </button>
@@ -82,19 +94,34 @@ const ContextPage = () => {
       <div className="flex gap-2 mt-2">
         <button
           onClick={() => setTodoFilter("all")}
-          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className={twMerge(
+            theme === "light" &&
+              `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+            theme === "dark" &&
+              `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+          )}
         >
           All
         </button>
         <button
           onClick={() => setTodoFilter("done")}
-          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className={twMerge(
+            theme === "light" &&
+              `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+            theme === "dark" &&
+              `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+          )}
         >
           Completed
         </button>
         <button
           onClick={() => setTodoFilter("active")}
-          className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className={twMerge(
+            theme === "light" &&
+              `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+            theme === "dark" &&
+              `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+          )}
         >
           Not Completed
         </button>
@@ -106,13 +133,23 @@ const ContextPage = () => {
               <li key={id}>{`Task ${task} | Done: ${done}`}</li>
               <button
                 onClick={() => toggle(id)}
-                className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className={twMerge(
+                  theme === "light" &&
+                    `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+                  theme === "dark" &&
+                    `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+                )}
               >
                 Toggle
               </button>
               <button
                 onClick={() => deleteTodo(id)}
-                className="rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className={twMerge(
+                  theme === "light" &&
+                    `block mt-4 rounded-sm bg-indigo-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`,
+                  theme === "dark" &&
+                    `block mt-4 rounded-sm bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`,
+                )}
               >
                 Delete
               </button>
