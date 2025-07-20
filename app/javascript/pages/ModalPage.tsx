@@ -10,7 +10,11 @@ export const ModalPage = () => {
       <button onClick={() => setIsOpen(true)}>Open Modal</button>
 
       {isOpen && (
-        <Modal title="Modal Title" onClose={() => setIsOpen(false)}>
+        <Modal
+          title="Modal Title"
+          onClose={() => setIsOpen(false)}
+          open={isOpen}
+        >
           Modal Body
           <button onClick={() => setIsOpen(false)}>Close</button>
         </Modal>
